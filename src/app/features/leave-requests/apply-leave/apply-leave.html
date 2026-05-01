@@ -1,1 +1,103 @@
-<p>apply-leave works!</p>
+<section class="apply-page">
+	<div class="page-header">
+		<div>
+			<h1>Apply For Leave</h1>
+			<p>Create a leave request and send it for manager approval.</p>
+		</div>
+		<a routerLink="/leave-requests/my-leaves" class="history-link">Go to My Leaves</a>
+	</div>
+
+	<form [formGroup]="form" (ngSubmit)="submit()" class="apply-form">
+		<div class="fields-grid">
+			<label class="field">
+				<span>Leave Type</span>
+				<select formControlName="leaveTypeId">
+					<option value="">Select leave type</option>
+					@for (leaveType of leaveTypes(); track leaveType.id) {
+						<option [value]="leaveType.id">{{ leaveType.name }}</option>
+					}
+				</select>
+				@if (form.controls.leaveTypeId.touched && form.controls.leaveTypeId.invalid) {
+					<small class="error-text">Leave type is required.</small>
+				}
+			</label>
+
+			@if (auth.isHrAdmin()) {
+				<label class="field">
+					<span>Submit On Behalf Of</span>
+					<select formControlName="onBehalfOfEmployeeId">
+						<option value="">Myself</option>
+						@for (employee of employees(); track employee.id) {
+							<option [value]="employee.id">{{ employee.firstName }} {{ employee.lastName }}</option>
+						}
+					</select>
+					<small class="helper-text">Visible only to HR users.</small>
+				</label>
+			}
+
+			<label class="field">
+				<span>From Date</span>
+				<input type="date" formControlName="fromDate" />
+			</label>
+
+			<label class="field">
+				<span>To Date</span>
+				<input type="date" formControlName="toDate" />
+			</label>
+
+			<label class="field field-full">
+				<span>Reason</span>
+				<textarea rows="4" formControlName="reason" placeholder="Describe why you are requesting leave"></textarea>
+				@if (form.controls.reason.touched && form.controls.reason.invalid) {
+					<small class="error-text">Reason is required.</small>
+				}
+			</label>
+		</div>
+
+		@if (form.hasError('invalidDateRange') && (form.controls.fromDate.touched || form.controls.toDate.touched)) {
+			<p class="error-banner">The "To Date" must be on or after the "From Date".</p>
+		}
+
+		<div class="status-grid">
+			<div class="status-card">
+				<h3>Working Days</h3>
+				<p>{{ workingDays() }} day(s)</p>
+				<small>Weekends and configured public holidays are excluded.</small>
+			</div>
+
+			@if (selectedLeaveTypeId()) {
+				<div class="status-card">
+					<h3>Leave Balance</h3>
+					@if (selectedBalance(); as balance) {
+						<p>{{ availableDays() }} day(s) available</p>
+						<small>
+							Allocated: {{ balance.totalAllocated }} | Carry Forward: {{ balance.carryForward }} | Used:
+							{{ balance.used }}
+						</small>
+					} @else {
+						<p class="error-text">No balance record found</p>
+						<small>Create a leave balance record before submitting this request.</small>
+					}
+				</div>
+			}
+		</div>
+
+		@if (balanceError()) {
+			<p class="error-banner">{{ balanceError() }}</p>
+		}
+
+		@if (submitError()) {
+			<p class="error-banner">{{ submitError() }}</p>
+		}
+
+		<div class="form-actions">
+			<button type="submit" [disabled]="isSubmitDisabled()">
+				@if (isSubmitting()) {
+					Submitting...
+				} @else {
+					Submit Leave Request
+				}
+			</button>
+		</div>
+	</form>
+</section>

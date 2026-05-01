@@ -1,1 +1,99 @@
-<p>my-leaves works!</p>
+<section class="my-leaves-page">
+	<div class="page-header">
+		<h1>My Leave History</h1>
+		<div class="header-actions">
+			<a routerLink="/leave-requests/apply" class="action-link">Submit New Leave</a>
+			<button type="button" class="ghost-button" (click)="clearFilters()">Clear Filters</button>
+		</div>
+	</div>
+
+	<div class="filters" aria-label="Leave request filters">
+		<label class="filter-field">
+			<span>Year</span>
+			<select #yearSelect [value]="selectedYear()" (change)="updateYearFilter(yearSelect.value)">
+				<option value="all">All years</option>
+				@for (year of yearOptions(); track year) {
+					<option [value]="year">{{ year }}</option>
+				}
+			</select>
+		</label>
+
+		<label class="filter-field">
+			<span>Status</span>
+			<select #statusSelect [value]="selectedStatus()" (change)="updateStatusFilter(statusSelect.value)">
+				@for (status of statusOptions; track status.value) {
+					<option [value]="status.value">{{ status.label }}</option>
+				}
+			</select>
+		</label>
+
+		<label class="filter-field">
+			<span>Leave Type</span>
+			<select #leaveTypeSelect [value]="selectedLeaveType()" (change)="updateLeaveTypeFilter(leaveTypeSelect.value)">
+				<option value="all">All leave types</option>
+				@for (leaveType of leaveTypeOptions(); track leaveType.id) {
+					<option [value]="leaveType.id">{{ leaveType.name }}</option>
+				}
+			</select>
+		</label>
+	</div>
+
+	@if (feedback()) {
+		<p class="success-banner">{{ feedback() }}</p>
+	}
+
+	@if (actionError()) {
+		<p class="error-banner">{{ actionError() }}</p>
+	}
+
+	@if (isLoading()) {
+		<article class="loading-card" aria-live="polite">
+			<h2>Loading your leave requests...</h2>
+			<p>Please wait while we fetch your request history.</p>
+		</article>
+	} @else if (requests().length === 0) {
+		<p class="empty-state">No leave requests match the selected filters.</p>
+	} @else {
+		<div class="request-list">
+			@for (item of requests(); track item.request.id) {
+				@let request = item.request;
+				<article class="request-card">
+					<div class="request-main">
+						<h2>{{ getLeaveTypeName(request.leaveTypeId) }} Leave</h2>
+						<p>
+							{{ request.fromDate | date: 'mediumDate' }} to {{ request.toDate | date: 'mediumDate' }}
+							({{ request.workingDays }} day(s))
+						</p>
+						<p class="reason">{{ request.reason }}</p>
+						<p class="happened-text">{{ happenedText(item) }}</p>
+					</div>
+
+					<div class="request-meta">
+						<span class="status" [class]="'status status-' + request.status">
+							{{ request.status | titlecase }}
+						</span>
+						<small>Submitted {{ request.createdAt | date: 'medium' }}</small>
+						<small>Updated {{ request.updatedAt | date: 'medium' }}</small>
+						<a [routerLink]="['/leave-requests', request.id]">View Details</a>
+						@if (canCancel(item)) {
+							<button
+								type="button"
+								class="cancel-button"
+								[disabled]="actionInProgressId() === request.id"
+								(click)="cancelRequest(item)"
+							>
+								@if (actionInProgressId() === request.id) {
+									Cancelling...
+								} @else if (request.status === 'approved') {
+									Cancel Approved Leave
+								} @else {
+									Cancel Request
+								}
+							</button>
+						}
+					</div>
+				</article>
+			}
+		</div>
+	}
+</section>

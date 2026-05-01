@@ -1,1 +1,76 @@
-<p>employee-detail works!</p>
+<section class="employee-detail-page">
+	<div class="header-row">
+		<h1>Employee Detail</h1>
+		<a routerLink="/employees" class="back-link">Back to Employees</a>
+	</div>
+
+	@if (!employee()) {
+		<p class="error-banner">Employee not found.</p>
+	} @else if (!canViewEmployee()) {
+		<p class="error-banner">You are not authorized to view this employee.</p>
+	} @else {
+		@if (employee(); as emp) {
+			<section class="employee-card">
+				<h2>{{ emp.firstName }} {{ emp.lastName }}</h2>
+				<div class="employee-grid">
+					<p><strong>Designation:</strong> {{ emp.designation }}</p>
+					<p><strong>Department:</strong> {{ getDepartmentName(emp.departmentId) }}</p>
+					<p><strong>Status:</strong> {{ emp.isActive ? 'Active' : 'Inactive' }}</p>
+					<p><strong>Joined:</strong> {{ emp.joiningDate | date: 'mediumDate' }}</p>
+					<p>
+						<strong>Manager:</strong>
+						@if (emp.managerId) {
+							{{ getEmployeeName(emp.managerId) }}
+						} @else {
+							N/A
+						}
+					</p>
+				</div>
+			</section>
+
+			<section class="summary-grid">
+				<div class="summary-card pending">
+					<span>Pending</span>
+					<strong>{{ pendingCount() }}</strong>
+				</div>
+				<div class="summary-card approved">
+					<span>Approved</span>
+					<strong>{{ approvedCount() }}</strong>
+				</div>
+				<div class="summary-card rejected">
+					<span>Rejected</span>
+					<strong>{{ rejectedCount() }}</strong>
+				</div>
+			</section>
+
+			<section class="request-section">
+				<h2>Leave Requests</h2>
+				@if (leaveRequests().length === 0) {
+					<p class="empty-state">No leave requests found for this employee.</p>
+				} @else {
+					<div class="request-list">
+						@for (request of leaveRequests(); track request.id) {
+							<article class="request-card">
+								<div>
+									<h3>{{ getLeaveTypeName(request.leaveTypeId) }} Leave</h3>
+									<p>
+										{{ request.fromDate | date: 'mediumDate' }} to {{ request.toDate | date: 'mediumDate' }}
+										({{ request.workingDays }} day(s))
+									</p>
+									<p class="reason">{{ request.reason }}</p>
+								</div>
+								<div class="request-meta">
+									<span class="status" [class]="'status status-' + request.status">
+										{{ request.status | titlecase }}
+									</span>
+									<small>Submitted {{ request.createdAt | date: 'medium' }}</small>
+									<a [routerLink]="['/leave-requests', request.id]">View Full Details</a>
+								</div>
+							</article>
+						}
+					</div>
+				}
+			</section>
+		}
+	}
+</section>

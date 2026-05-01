@@ -1,0 +1,164 @@
+.approval-page {
+	display: grid;
+	gap: 1rem;
+}
+
+.approval-page h1 {
+	margin: 0;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 0.7rem;
+	padding: 0.7rem;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.7rem;
+	background: #f8fafc;
+}
+
+.filter-field {
+	display: grid;
+	gap: 0.3rem;
+}
+
+.filter-field span {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: #334155;
+}
+
+.filter-field select {
+	width: 100%;
+	border: 1px solid #cbd5e0;
+	border-radius: 0.5rem;
+	padding: 0.45rem 0.55rem;
+	font: inherit;
+}
+
+.loading-card {
+	border: 1px solid #d8dee9;
+	border-radius: 0.75rem;
+	padding: 0.9rem;
+	background: #f8fafc;
+}
+
+.loading-card h2,
+.loading-card p {
+	margin: 0;
+}
+
+.loading-card p {
+	margin-top: 0.4rem;
+	color: #4a5568;
+}
+
+.queue-list {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.queue-card {
+	border: 1px solid #d8dee9;
+	border-radius: 0.75rem;
+	padding: 0.9rem;
+	display: grid;
+	gap: 0.7rem;
+}
+
+.queue-main h2 {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.queue-main p {
+	margin: 0.35rem 0 0;
+}
+
+.reason {
+	color: #4a5568;
+}
+
+.remarks-field {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.remarks-field span {
+	font-weight: 600;
+}
+
+.remarks-field textarea {
+	width: 100%;
+	border: 1px solid #cbd5e0;
+	border-radius: 0.55rem;
+	padding: 0.55rem;
+	font: inherit;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.details-link {
+	border: 1px solid #94a3b8;
+	background: #ffffff;
+	border-radius: 0.5rem;
+	padding: 0.45rem 0.7rem;
+	font: inherit;
+	text-decoration: none;
+	font-weight: 700;
+	color: #0b7285;
+	cursor: pointer;
+}
+
+.actions button {
+	border: 0;
+	border-radius: 0.5rem;
+	padding: 0.55rem 0.9rem;
+	font: inherit;
+	font-weight: 700;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.actions button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.actions .approve {
+	background: #2f855a;
+}
+
+.actions .reject {
+	background: #c53030;
+}
+
+.error-banner,
+.success-banner,
+.empty-state {
+	margin: 0;
+	border-radius: 0.55rem;
+	padding: 0.65rem;
+}
+
+.error-banner {
+	border: 1px solid #feb2b2;
+	background: #fff5f5;
+	color: #9b2c2c;
+}
+
+.success-banner {
+	border: 1px solid #9ae6b4;
+	background: #f0fff4;
+	color: #276749;
+}
+
+.empty-state {
+	border: 1px dashed #cbd5e0;
+	background: #f8fafc;
+}

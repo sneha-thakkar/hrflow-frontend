@@ -1,1 +1,83 @@
-<p>leave-detail works!</p>
+<section class="leave-detail-page">
+	<div class="header-row">
+		<h1>Leave Request Detail</h1>
+		<a routerLink="/leave-requests/my-leaves">Back to My Leaves</a>
+	</div>
+
+	@if (isLoading()) {
+		<article class="loading-card" aria-live="polite">
+			<h2>Loading leave details...</h2>
+			<p>Please wait while we fetch the request and approval history.</p>
+		</article>
+	} @else if (!leaveRequest()) {
+		<p class="error-banner">Leave request not found.</p>
+	} @else if (!canView()) {
+		<p class="error-banner">You are not authorized to view this leave request.</p>
+		<a routerLink="/unauthorized" class="nav-link">Go to Unauthorized Page</a>
+	} @else {
+		@if (leaveRequest(); as request) {
+			@if (feedback()) {
+				<p class="success-banner">{{ feedback() }}</p>
+			}
+
+			@if (actionError()) {
+				<p class="error-banner">{{ actionError() }}</p>
+			}
+
+			<article class="detail-card">
+				<h2>{{ getLeaveTypeName(request.leaveTypeId) }} Leave</h2>
+				<div class="grid">
+					<p><strong>Request ID:</strong> {{ request.id }}</p>
+					<p><strong>Employee:</strong> {{ getEmployeeName(request.employeeId) }}</p>
+					<p>
+						<strong>Status:</strong>
+						<span [class]="getStatusClass(request.status)">{{ request.status | titlecase }}</span>
+					</p>
+					<p><strong>From:</strong> {{ request.fromDate | date: 'mediumDate' }}</p>
+					<p><strong>To:</strong> {{ request.toDate | date: 'mediumDate' }}</p>
+					<p><strong>Working Days:</strong> {{ request.workingDays }}</p>
+					<p><strong>Submitted:</strong> {{ request.createdAt | date: 'medium' }}</p>
+					<p><strong>Updated:</strong> {{ request.updatedAt | date: 'medium' }}</p>
+				</div>
+				<p class="reason"><strong>Reason:</strong> {{ request.reason }}</p>
+
+				@if (canCancel()) {
+					<div class="actions">
+						<button type="button" class="cancel-button" [disabled]="actionInProgress()" (click)="cancelRequest()">
+							@if (actionInProgress()) {
+								Cancelling...
+							} @else if (request.status === 'approved') {
+								Cancel Approved Leave
+							} @else {
+								Cancel Request
+							}
+						</button>
+					</div>
+				}
+			</article>
+
+			<article class="detail-card">
+				<h2>Approval History</h2>
+				@if (approvals().length === 0) {
+					<p class="empty-state">No approvals recorded yet.</p>
+				} @else {
+					<div class="history-list">
+						@for (approval of approvals(); track approval.id) {
+							<div class="history-item">
+								<p>
+									<span [class]="getStatusClass(approval.action)">{{ approval.action | titlecase }}</span>
+									by
+									{{ getEmployeeName(approval.approverEmployeeId) }}
+								</p>
+								<p>{{ approval.actionDate | date: 'medium' }}</p>
+								@if (approval.comments) {
+									<p class="comments">{{ approval.comments }}</p>
+								}
+							</div>
+						}
+					</div>
+				}
+			</article>
+		}
+	}
+</section>

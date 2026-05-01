@@ -1,0 +1,174 @@
+.leave-detail-page {
+	display: grid;
+	gap: 1rem;
+}
+
+.header-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.header-row h1 {
+	margin: 0;
+}
+
+.header-row a {
+	text-decoration: none;
+	font-weight: 600;
+	color: #0b7285;
+}
+
+.nav-link {
+	text-decoration: none;
+	font-weight: 600;
+	color: #0b7285;
+}
+
+.loading-card {
+	border: 1px solid #d8dee9;
+	border-radius: 0.75rem;
+	padding: 0.9rem;
+	background: #f8fafc;
+}
+
+.loading-card h2,
+.loading-card p {
+	margin: 0;
+}
+
+.loading-card p {
+	margin-top: 0.4rem;
+	color: #4a5568;
+}
+
+.detail-card {
+	border: 1px solid #d8dee9;
+	border-radius: 0.75rem;
+	padding: 0.9rem;
+}
+
+.detail-card h2 {
+	margin: 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 0.45rem 1rem;
+	margin-top: 0.7rem;
+}
+
+.grid p,
+.reason {
+	margin: 0;
+}
+
+.reason {
+	margin-top: 0.8rem;
+}
+
+.actions {
+	margin-top: 0.9rem;
+}
+
+.status {
+	display: inline-block;
+	margin-left: 0.35rem;
+	border-radius: 999px;
+	padding: 0.2rem 0.65rem;
+	font-weight: 700;
+	font-size: 0.8rem;
+}
+
+.status-approved {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.status-pending {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.status-rejected {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.status-cancelled {
+	background: #e5e7eb;
+	color: #374151;
+}
+
+.cancel-button {
+	border: 0;
+	background: #b91c1c;
+	color: #ffffff;
+	border-radius: 0.5rem;
+	padding: 0.5rem 0.8rem;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.cancel-button:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.history-list {
+	margin-top: 0.7rem;
+	display: grid;
+	gap: 0.65rem;
+}
+
+.history-item {
+	border: 1px solid #edf2f7;
+	border-radius: 0.55rem;
+	padding: 0.65rem;
+	background: #f8fafc;
+}
+
+.history-item p {
+	margin: 0;
+}
+
+.history-item p + p {
+	margin-top: 0.25rem;
+}
+
+.comments {
+	color: #4a5568;
+}
+
+.empty-state {
+	margin: 0.6rem 0 0;
+	color: #4a5568;
+}
+
+.error-banner {
+	margin: 0;
+	border: 1px solid #feb2b2;
+	background: #fff5f5;
+	color: #9b2c2c;
+	border-radius: 0.55rem;
+	padding: 0.65rem;
+}
+
+.success-banner {
+	margin: 0;
+	border: 1px solid #9ae6b4;
+	background: #f0fff4;
+	color: #276749;
+	border-radius: 0.55rem;
+	padding: 0.65rem;
+}
+
+@media (max-width: 768px) {
+	.header-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}

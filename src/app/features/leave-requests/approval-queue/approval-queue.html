@@ -1,1 +1,98 @@
-<p>approval-queue works!</p>
+<section class="approval-page">
+	<h1>Approval Queue</h1>
+
+	@if (!canAccessQueue()) {
+		<p class="error-banner">You are not authorized to view the approval queue.</p>
+	} @else {
+		@if (feedback()) {
+			<p class="success-banner">{{ feedback() }}</p>
+		}
+
+		@if (actionError()) {
+			<p class="error-banner">{{ actionError() }}</p>
+		}
+
+		@if (isHrView()) {
+			<div class="filters" aria-label="HR filters">
+				<label class="filter-field">
+					<span>Employee</span>
+					<select #employeeFilter [value]="selectedEmployeeId()" (change)="setEmployeeFilter(employeeFilter.value)">
+						<option value="all">All employees</option>
+						@for (employee of hrEmployeeOptions(); track employee.id) {
+							<option [value]="employee.id">{{ employee.firstName }} {{ employee.lastName }}</option>
+						}
+					</select>
+				</label>
+
+				<label class="filter-field">
+					<span>Department</span>
+					<select #departmentFilter [value]="selectedDepartmentId()" (change)="setDepartmentFilter(departmentFilter.value)">
+						<option value="all">All departments</option>
+						@for (department of hrDepartmentOptions(); track department.id) {
+							<option [value]="department.id">{{ department.name }}</option>
+						}
+					</select>
+				</label>
+			</div>
+		}
+
+		@if (isLoading()) {
+			<article class="loading-card" aria-live="polite">
+				<h2>Loading pending leave requests...</h2>
+				<p>Please wait while we fetch the approval queue.</p>
+			</article>
+		} @else if (visiblePendingRequests().length === 0) {
+			<p class="empty-state">No pending leave requests right now.</p>
+		} @else {
+			<div class="queue-list">
+				@for (request of visiblePendingRequests(); track request.id) {
+					<article class="queue-card">
+						<div class="queue-main">
+							<h2>{{ getEmployeeName(request.employeeId) }}</h2>
+							<p>
+								{{ getLeaveTypeName(request.leaveTypeId) }} leave · {{ request.fromDate | date: 'mediumDate' }}
+								to {{ request.toDate | date: 'mediumDate' }} · {{ request.workingDays }} day(s)
+							</p>
+							<p><strong>Department:</strong> {{ getEmployeeDepartment(request.employeeId) }}</p>
+							<p class="reason">{{ request.reason }}</p>
+						</div>
+
+						<label class="remarks-field">
+							<span>Remarks (optional)</span>
+							<textarea
+								#remarks
+								rows="3"
+								[value]="remarksByRequest()[request.id]"
+								(input)="setRemarks(request.id, remarks.value)"
+							></textarea>
+						</label>
+
+						<div class="actions">
+							@if (isHrView()) {
+								<button type="button" class="details-link" (click)="viewDetails(request.id)">
+									View Full Details
+								</button>
+							}
+							<button
+								type="button"
+								class="approve"
+								[disabled]="actionInProgress() === request.id"
+								(click)="approve(request.id)"
+							>
+								Approve
+							</button>
+							<button
+								type="button"
+								class="reject"
+								[disabled]="actionInProgress() === request.id"
+								(click)="reject(request.id)"
+							>
+								Reject
+							</button>
+						</div>
+					</article>
+				}
+			</div>
+		}
+	}
+</section>
